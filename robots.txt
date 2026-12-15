@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /QR/
+
+Sitemap: https://thilakesb.github.io/QR/sitemap.xml
