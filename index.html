@@ -27,9 +27,9 @@ aside{grid-row:2}article>.row{grid-row:3;justify-content:space-between}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-:root{--blue:#1845ff;--paper:#faf9f4;--black:#141415}
+:root{--blue:#1845ff;--paper:#fff6d9;--black:#141415}
 #ink,#sweep{position:fixed;inset:0;width:100%;height:100%;z-index:999;pointer-events:auto}
-#ink{color:var(--blue)}#ink svg{inset:0}h1{text-shadow:0 0 5px #f8f9f6,0 0 15px #f8f9f6}
+#ink{color:var(--blue)}#ink svg{inset:0}h1{text-shadow:0 0 5px #fff6d9,0 0 15px #fff6d9}
 #ink path{stroke-dasharray:1 1}
 #sweep{inset:-60% 0;height:220%;background:linear-gradient(transparent,#10101a 26% 74%,transparent)}
 #detail{animation:none}
@@ -50,8 +50,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 #preview{box-shadow:0 16px 48px #18183010}
 @media(max-width:540px){#modal{padding:8px}#modal button{padding:10px 8px}#caption{font-size:19px}}
 
-body{background:#f4f5f0;color:var(--black)}
-#home{background:radial-gradient(ellipse at 50% 48%,#fff 0%,#f5f6f2 55%,#e3e7ee)}
+body{background:var(--paper);color:var(--black)}
+#home{background:var(--paper)}
 #grid{opacity:.52}
 #home:before,#studio:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#1a247926 .55px,transparent .8px) 0 0/4px 4px;opacity:.5}
 #home header,#home footer,#studio header{padding-inline:3vw}
@@ -272,7 +272,7 @@ aside,#tabs{background:#ebedf3}aside{border-radius:10px}
 </script>
 <style>
 h1 .cipher-active{position:relative;color:transparent;text-shadow:none}
-h1 .cipher-active::after{content:attr(data-symbol);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scaleX(.83);font:500 .84em/1 monospace;letter-spacing:0;color:var(--black);text-shadow:0 0 5px #f8f9f6}
+h1 .cipher-active::after{content:attr(data-symbol);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scaleX(.83);font:500 .84em/1 monospace;letter-spacing:0;color:var(--black);text-shadow:0 0 5px #fff6d9}
 h1 em .cipher-active::after{color:var(--blue)}
 </style>
 <script>
