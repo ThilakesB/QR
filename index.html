@@ -92,6 +92,20 @@ aside,#tabs{background:#ebedf3}aside{border-radius:10px}
 #faq:before{content:"Questions & answers";font:italic 36px Georgia;color:var(--blue);letter-spacing:-.05em;display:block;margin:12px 0 18px}
 @media(max-width:800px){.edge{display:none}h1{font-size:7vw}.brand{font-size:11px}.brand:before{width:18px;height:18px;background-size:12px 12px}#home header,#home footer{padding-inline:12px}}
 @media(max-height:600px){#detail{width:min(90vw,360px);padding:10px}#large{width:35svh}#caption{font-size:17px}#detail:after{top:26px}}
+
+#prints{width:min(100%,740px);margin:10px auto 14px;min-width:0}
+#prints nav{display:flex;align-items:center;gap:6px;color:var(--blue)}
+#prints output{margin-left:auto;color:#505466;font:italic 15px Georgia}
+#prints nav button{padding:3px 9px;background:#ebedf3;font-size:15px}
+#prints nav button:hover{background:var(--blue);color:white}
+#swatches{display:flex;gap:9px;padding:5px 3px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+#swatches button{flex:1 0 54px;padding:0;border-radius:7px;overflow:hidden;scroll-snap-align:start}
+#swatches canvas{aspect-ratio:1;transition:transform .25s}
+#swatches button:hover canvas{transform:scale(1.09)}
+#swatches [aria-pressed=true]{outline:2px solid var(--blue);outline-offset:2px}
+@media(min-width:801px){#preview{width:min(54vh,calc(86vh - 242px),90%);min-width:160px}#studio main{min-height:440px}}
+@media(max-width:800px){#studio main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}#prints{grid-row:2;margin:0 auto}#studio aside{grid-row:3}#studio article>.row{grid-row:4}#preview{width:min(30svh,78%);margin:6px auto}#swatches button{flex-basis:49px}}
+@media(min-width:1060px){#prints nav button{display:none}}
 </style>
 <section id="home"><svg viewBox="0 0 1000 500" preserveAspectRatio="none" id="grid"></svg>
 <header><span class="brand">Visual QR Codes</span><div><button id="spiral" class="active">Spiral</button><button id="orbit">Orbit</button></div><button class="dark" id="make">Make yours</button></header>
@@ -103,7 +117,7 @@ aside,#tabs{background:#ebedf3}aside{border-radius:10px}
 <main><aside><div id="tabs"></div><details open><summary>01 Content</summary><label>Link <small id="count"></small><input type=text id="url" value="https://example.com"></label></details>
 <details open><summary>02 Image</summary><label id="drop" for="file">↑ Drag an image here<br>or click to browse</label><input hidden type=file id="file" accept="image/*"><button id="clearPic">Remove image ×</button><div id="tune"></div></details>
 <details open><summary>03 Subject</summary><p>Drag the outline to keep the subject visible.</p><select id="shape" aria-label="Subject shape"><option>Ellipse</option><option>Rectangle</option><option>Off</option></select><label>Show outline <input id="outline" type=checkbox checked></label><div id="focusArea"></div></details><button id="reset">Reset adjustments</button><p>Test the PNG with your camera before printing.</p></aside>
-<article><small>Preview</small><canvas id="preview"></canvas><div class="row"><div id="formats"></div><div id="sizes"></div><small id="pixels"></small><button class="dark" id="save">↓ Download PNG</button></div></article></main>
+<article><small>Preview</small><canvas id="preview"></canvas><section id="prints" aria-label="Artwork library"><nav><small>Art library / 12</small><output id="artTitle">Choose a print</output><button id="earlier" aria-label="Previous prints">←</button><button id="later" aria-label="More prints">→</button></nav><div id="swatches"></div></section><div class="row"><div id="formats"></div><div id="sizes"></div><small id="pixels"></small><button class="dark" id="save">↓ Download PNG</button></div></article></main>
 <div id="faq"></div></section>
 <script src="encoder.js"></script><script src="app.js?v=blueprint1"></script>
 <div id="ink" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -156,5 +170,103 @@ aside,#tabs{background:#ebedf3}aside{border-radius:10px}
    rise(document.querySelector('article .row'),210)
   }
  }
+})()
+</script>
+<script>
+(()=>{
+ const titles=['Blue hour','Paper daisy','Lucky cat','Sunset surf','Vinyl','Citrus','Night train','Butterfly','Checkmate','Lotus','Eclipse','Wild rose']
+ function print(i,res){
+  const c=canvas(),g=c.getContext('2d')
+  c.width=c.height=res
+  g.scale(res/400,res/400)
+  const blue='#153eda',ink='#151629',milk='#fff4d6',red='#fa523d',gold='#ffbc37',mint='#82dccc',pink='#ffacc9'
+  function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+  function disc(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+  function shape(d,color){g.fillStyle=color;g.fill(new Path2D(d))}
+  function petals(n,a,b,colors){
+   g.save();g.translate(200,200)
+   for(let j=0;j<n;j++){
+    g.rotate(Math.PI*2/n);g.beginPath();g.ellipse(0,-b,a,b,0,0,Math.PI*2)
+    g.fillStyle=colors[j%colors.length];g.fill()
+   }
+   g.restore()
+  }
+  rect(0,0,400,400,[blue,blue,milk,pink,red,mint,ink,gold,milk,'#153e44',ink,pink][i])
+  if(i===0||i===3||i===6){
+   for(let j=0;j<90;j++)disc(j*71%400,j*j*13%250,1+j%3,milk)
+   disc(200,150,88,[milk,red,gold][i/3])
+   if(i===0){
+    shape('M0 310L112 191L159 220L230 104L400 314V400H0Z',ink)
+    shape('M159 220L230 104L297 187L244 157L253 192L217 169Z',milk)
+   }
+   if(i===6){
+    for(let j=0;j<14;j++){
+     const y=120+j*57%115
+     rect(j*30,y,29,280,blue)
+     for(let k=y+9;k<300;k+=16)rect(j*30+7,k,7,6,gold)
+    }
+    rect(0,215,400,72,ink);rect(0,268,400,8,red)
+    for(let j=0;j<11;j++)rect(j*40+5,226,29,29,milk)
+   }
+   for(let j=0;j<9;j++){
+    const y=(i===0?270:i===6?310:218)+j*20
+    shape('M0 '+y+'q55 -42 110 0t110 0t110 0t110 0v200H0Z',[blue,i===3?mint:ink,milk][j%3])
+   }
+  }else if([1,9,11].includes(i)){
+   petals(i===1?12:16,i===1?33:45,94,i===1?[milk]:i===9?[pink,milk]:[red,'#bd1535'])
+   if(i!==1)petals(9,38,63,i===9?[mint,blue]:[pink,red])
+   disc(200,200,54,ink);disc(200,200,44,gold)
+   for(let j=0;j<36;j++)disc(200+Math.cos(j*2.4)*6*Math.sqrt(j),200+Math.sin(j*2.4)*6*Math.sqrt(j),2,ink)
+  }else if(i===2){
+   disc(200,204,183,gold)
+   shape('M68 211L74 55L155 125Q200 110 245 125L326 55L332 211C362 400 38 400 68 211',blue)
+   for(let x of [146,254]){disc(x,208,30,milk);disc(x,204,18,ink);disc(x+7,196,5,milk)}
+   shape('M184 246H216L200 263Z',pink)
+   for(let y of [242,260]){rect(15,y,95,5,ink);rect(290,y,95,5,ink)}
+  }else if(i===4||i===10){
+   for(let j=0;j<16;j++)disc(200,200,186-j*9,(i===4?[ink,'#303146']:[blue,pink,red,gold])[j%(i===4?2:4)])
+   disc(200,200,64,i===4?gold:ink);disc(200,200,11,milk)
+   if(i===10)disc(200,200,77,ink)
+   shape('M300 65Q300 129 360 129Q300 129 300 193Q300 129 240 129Q300 129 300 65',milk)
+  }else if(i===5){
+   disc(200,200,173,milk)
+   for(let j=0;j<10;j++){g.beginPath();g.moveTo(200,200);g.arc(200,200,157,j*Math.PI/5+.025,(j+1)*Math.PI/5-.025);g.fillStyle=j%2?gold:red;g.fill()}
+   disc(200,200,19,milk)
+   shape('M208 100Q267 -14 391 33Q342 115 208 100','#106046')
+  }else if(i===7){
+   for(let j=0;j<2;j++){
+    g.save();if(j){g.translate(400,0);g.scale(-1,1)}
+    shape('M200 196C-18 -114 -18 198 119 215C-30 351 173 406 200 227Z',ink)
+    shape('M182 189C25 3 27 174 182 203',blue)
+    disc(130,271,44,pink);disc(130,271,26,blue);disc(130,271,12,milk);g.restore()
+   }
+   rect(192,136,16,151,ink)
+  }else{
+   for(let y=0;y<8;y++)for(let x=0;x<8;x++)if((x+y)%2)rect(x*50,y*50,50,50,blue)
+   disc(200,200,142,red);disc(200,130,46,milk)
+   shape('M170 165H230L221 183Q217 256 279 270V289H121V270Q183 256 179 183Z',milk)
+  }
+  return c
+ }
+ const row=$('swatches')
+ let chosen=-1
+ function select(i){
+  chosen=i
+  $('artTitle').textContent=titles[i]||'Choose a print'
+  Array.from(row.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ }
+ titles.forEach((title,i)=>{
+  const b=document.createElement('button')
+  b.title=title;b.setAttribute('aria-label',title);b.setAttribute('aria-pressed','false')
+  b.append(print(i,160))
+  b.onclick=()=>{
+   if(chosen===i){setPic();select(-1);return}
+   setPic(print(i,1600),title);select(i)
+  }
+  row.append(b)
+ })
+ // Keep selection in sync with uploads, removal and gallery remixes.
+ new MutationObserver(()=>{if(chosen>=0&&$('drop').textContent!==titles[chosen])select(-1)}).observe($('drop'),{childList:true})
+ for(const id of ['earlier','later'])$(id).onclick=()=>row.scrollBy({left:(id==='earlier'?-1:1)*row.clientWidth*.8,behavior:reduced.matches?'instant':'smooth'})
 })()
 </script>
