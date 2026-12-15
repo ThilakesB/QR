@@ -45,8 +45,10 @@ function draw(el,img,size,guide=false,gallery=false){
   const dx=Math.abs(x+.5-cx)/rx,dy=Math.abs(y+.5-cy)/ry
   const d=shape==='Off'?2:shape==='Ellipse'?Math.hypot(dx,dy):Math.max(dx,dy)
   const mix=Math.max(0,Math.min(1,(1-d)*100/v.soft))
-  const solid=!img||(x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8)||(Math.abs(x-n+7)<=2&&Math.abs(y-n+7)<=2)||x===6||y===6
-  const side=solid?1:gallery?.43:.26+.004*v.safe+.0038*(v.back+(v.front-v.back)*mix)
+  const solid=(x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8)||(Math.abs(x-n+7)<=2&&Math.abs(y-n+7)<=2)||x===6||y===6
+  const coverage=(v.back+(v.front-v.back)*mix)/100
+  const base=img ? .24+.32*coverage : .22+.24*coverage
+  const side=solid ? 1 : gallery ? .35 : base+(1-base)*Math.max(0,(v.safe-40)/60)
   ctx.fillStyle=code[y][x]?'black':'white'
   const a=Math.round((pad+x+(1-side)/2)*unit),b=Math.round((pad+y+(1-side)/2)*unit)
   ctx.save();ctx.resetTransform()
@@ -186,22 +188,64 @@ onkeydown=e=>{
  if(d&&$('modal').open&&!$('detail').hidden)show(selected+d)
  else target+=d*.36
 }
+const compact=matchMedia('(max-width:800px)')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const panels=[...document.querySelectorAll('aside details')]
+function activate(index){
+ panels.forEach((panel,i)=>{
+  panel.hidden=compact.matches&&i!==index
+  panel.open=true
+  $('tabs').children[i].classList.toggle('active',i===index)
+ })
+}
+;['Content','Image','Subject'].forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=()=>activate(i);$('tabs').append(b)
+})
+compact.onchange=()=>activate(0)
+activate(0)
 let blend=0,last=0
+const tau=2*Math.PI
+const sphere=cards.map((_,i)=>{
+ const y=1-2*(i+.5)/cards.length
+ return {y,r:Math.sqrt(1-y*y),phase:i*2.39996323}
+})
+function smooth(x){
+ const a=Math.max(0,Math.min(1,x))
+ return a*a*(3-2*a)
+}
 function animate(now){
  requestAnimationFrame(animate)
  let dt=Math.min(50,now-last);last=now
  if($('home').hidden||$('modal').open)return
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)target+=dt*.00013
- angle+=(target-angle)*.09;blend+=(Number(ring)-blend)*.08
+ const still=reduced.matches
+ if(!still&&!$('deck').matches(':hover'))target+=dt*.00019
+ angle+=(target-angle)*(still?1:1-Math.exp(-dt/125))
+ blend+=(Number(ring)-blend)*(still?1:1-Math.exp(-dt/240))
+ const w=innerWidth,h=innerHeight,small=w<801
+ const radius=Math.min(w*.36,h*.36)
+ const width=Math.min(w*(small?.225:.145),h*.26)
+ const step=tau/(w<540?10:12)
+ const period=cards.length*step
+ const pitch=Math.min(1.15,Math.max(.75,w/h*.58))
  cards.forEach((b,i)=>{
-  let t=i*Math.PI/8+angle,z=Math.cos(t),u=(t+Math.PI*15)%(6*Math.PI)-3*Math.PI
-  let x=Math.sin(t)*26*(1-blend)+Math.sin(u/3)*39*blend
-  let y=u*5.6*(1-blend)+Math.cos(u/3)*36*blend
-  let depth=z*(1-blend)+Math.cos(u/3)*blend
-  b.style.transform='translate(-50%,-50%) translate('+x+'vw,'+y+'vh) scale('+(.68+.32*depth-.16*blend)+')'
-  b.style.zIndex=Math.round(48+44*depth)
-  b.style.opacity=Math.min(1,(Math.PI*3-Math.abs(u))*3)*(.78+.22*depth)
+  const u=((i*step+angle)%period+period*1.5)%period-period/2
+  const z=(1+Math.cos(u+Math.PI*.76))/2
+  const p=sphere[i],t=p.phase+angle
+  const depth=(1+p.r*Math.cos(t))/2
+  const mix=(a,b)=>a+(b-a)*blend
+  const x=mix(Math.sin(u)*w*(small?.389:.318),radius*p.r*Math.sin(t))
+  const y=mix(h*u/tau*pitch,radius*p.y)
+  const size=mix(width*(.36+.64*z*z),Math.min(radius*.36,w*.147)*(.54+.46*depth))
+  const alpha=mix((.38+.62*z)*smooth((h*.56-Math.abs(h*u/tau*pitch))/(h*.12)),.24+.76*depth)
+  const visibility=alpha*(.14+.86*smooth((Math.abs(y)-size*.34-h*.012)/(size*.48)))
+  b.style.visibility=visibility<.025?'hidden':'visible'
+  if(visibility<.025)return
+  b.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) rotate('+Math.sin(t)*1.8+'deg) scale('+size/200+')'
+  b.style.zIndex=Math.round(1+44*mix(z,depth))
+  b.style.opacity=visibility
  })
+
 }
 requestAnimationFrame(animate)
 for(let [q,a] of [
