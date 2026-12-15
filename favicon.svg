@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#1845ff"/>
+  <g fill="#fff6d9" fill-rule="evenodd">
+    <path id="finder" d="M4 4h10v10H4z M6 6v6h6V6z M8 8h2v2H8z"/>
+    <use href="#finder" x="14"/>
+    <use href="#finder" y="14"/>
+    <path d="M23 16Q23 22 30 23Q23 24 23 30Q22 24 16 23Q22 22 23 16Z"/>
+  </g>
+</svg>
