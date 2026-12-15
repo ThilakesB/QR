@@ -26,10 +26,77 @@ aside{grid-row:2}article>.row{grid-row:3;justify-content:space-between}
 #formats,#sizes{width:100%}#tabs button,#formats button,#sizes button{padding:10px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--blue:#1845ff;--paper:#faf9f4;--black:#141415}
+#ink,#sweep{position:fixed;inset:0;width:100%;height:100%;z-index:999;pointer-events:auto}
+#ink{color:var(--blue)}
+#ink path{stroke-dasharray:1 1}
+#sweep{inset:-60% 0;height:220%;background:linear-gradient(transparent,#10101a 26% 74%,transparent)}
+#detail{animation:none}
+#modal{overflow-x:hidden;color:var(--black)}
+#modal::backdrop{background:#f9f8f1bf;backdrop-filter:blur(22px)}
+#info{max-width:620px;margin:6vh auto;font:500 clamp(26px,4vw,54px)/1.06 Arial;letter-spacing:-.055em;text-wrap:balance}
+#info:empty{display:none}
+#caption{font-size:clamp(20px,2.3vw,36px);margin:22px 0 16px}
+#large{max-width:72vw;width:min(51svh,72vw);border-radius:6%}
+.dark:hover,#home .active,#home button:not(.dark):hover{color:var(--blue);background:transparent}
+button.dark:hover{color:white;background:var(--blue)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#studio input{accent-color:var(--blue)}
+#studio header a:hover,#studio summary:hover{color:var(--blue)}
+#studio #drop{border:1px dashed #9999a8;transition:background .2s}
+#studio #drop:hover{background:#e0e6ff;color:var(--blue)}
+#formats .active,#sizes .active,#tabs .active{background:var(--black);color:white}
+#preview{box-shadow:0 16px 48px #18183010}
+@media(max-width:540px){#modal{padding:8px}#modal button{padding:10px 8px}#caption{font-size:19px}}
+
+body{background:#f4f5f0;color:var(--black)}
+#home{background:radial-gradient(ellipse at 50% 48%,#fff 0%,#f5f6f2 55%,#e3e7ee)}
+#grid{opacity:.52}
+#home:before,#studio:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#1a247926 .55px,transparent .8px) 0 0/4px 4px;opacity:.5}
+#home header,#home footer,#studio header{padding-inline:3vw}
+.brand{font:bold 12px Arial;letter-spacing:-.04em;display:flex;align-items:center;gap:8px;text-transform:none}
+.brand:before{content:"";width:23px;height:23px;background:conic-gradient(var(--blue) 25%,transparent 0 50%,var(--blue) 0 75%,transparent 0) 0 0/15px 15px}
+.dark{background:var(--blue);font-weight:bold}
+button.dark:hover{background:var(--black)}
+h1{font:bold clamp(36px,5vw,100px)/.95 Arial;letter-spacing:-.085em;text-align:center}
+h1 em{font:italic 1.29em/.8 Georgia,serif;color:var(--blue);letter-spacing:-.09em;position:relative}
+h1 em svg{position:absolute;width:120%;left:-8%;height:27%;bottom:-13%;overflow:visible}
+.edge{position:absolute;top:50%;z-index:80;pointer-events:none;writing-mode:vertical-rl;font:10px monospace;letter-spacing:.14em;display:flex;align-items:center;gap:16px;color:var(--blue)}
+.left{left:3vw;transform:translateY(-50%) rotate(180deg)}
+.right{right:3vw;transform:translateY(-50%)}
+.edge:before{content:"✳";font:26px Arial}
+.edge:after{content:"";height:64px;width:15px;background:repeating-linear-gradient(currentColor 0 1px,transparent 1px 3px,currentColor 3px 6px,transparent 6px 8px)}
+.tile,.tile canvas{border-radius:6%}
+.tile{box-shadow:0 9px 26px #1e264126,0 1px 3px #151c3920}
+#home .active{text-decoration-thickness:2px}
+#home footer{color:#23274b}
+#modal{padding:0;max-height:98svh}
+#modal>button{margin-bottom:10px}
+#detail{width:min(94vw,52svh,450px);margin:auto;background:#fff6d8;padding:16px 16px 14px;border:6px solid var(--blue);color:#1135ab;position:relative;box-shadow:8px 9px 0 #1115}
+#detail:before{content:"✦   VISUAL QR     /     ART PRINT   ✦";display:block;font:bold 11px monospace;letter-spacing:.1em;padding-bottom:12px;white-space:pre}
+#detail:after{content:"";position:absolute;left:0;right:0;top:34px;height:8px;background:repeating-linear-gradient(90deg,var(--blue) 0 9px,transparent 9px 15px)}
+#large{width:88%;max-width:none;margin:18px auto 0;box-shadow:none;border-radius:0}
+#caption{border-bottom:1px dashed currentColor;padding-bottom:12px;margin:10px auto;font:italic 24px Georgia;letter-spacing:-.04em}
+#detail button{padding:10px 7px;font-size:10px}
+#info:before{content:"✳";display:block;color:var(--blue);font-size:90px;margin-bottom:12px}
+main,#faq{background:#fcfcfa;border:1px solid #20294421;border-radius:15px}
+aside,#tabs{background:#ebedf3}aside{border-radius:10px}
+#studio header a:first-child{color:var(--blue);font-weight:bold}
+#studio summary,article>small{color:#1433bd;font-weight:bold}
+#studio .slider,#studio select,#studio input[type=text],#drop,#formats,#sizes{background:#dfe3ee}
+#studio #drop{background:#fff;border-color:var(--blue);color:var(--blue)}
+#studio #drop:hover{background:#dfe7ff}
+#studio #faq summary{color:var(--black)}
+#studio #faq summary:hover{color:var(--blue)}
+#faq:before{content:"Questions & answers";font:italic 36px Georgia;color:var(--blue);letter-spacing:-.05em;display:block;margin:12px 0 18px}
+@media(max-width:800px){.edge{display:none}h1{font-size:7vw}.brand{font-size:11px}.brand:before{width:18px;height:18px;background-size:12px 12px}#home header,#home footer{padding-inline:12px}}
+@media(max-height:600px){#detail{width:min(90vw,360px);padding:10px}#large{width:35svh}#caption{font-size:17px}#detail:after{top:26px}}
 </style>
 <section id="home"><svg viewBox="0 0 1000 500" preserveAspectRatio="none" id="grid"></svg>
-<header>Visual QR Codes<div><button id="spiral" class="active">Spiral</button><button id="orbit">Orbit</button></div><button class="dark" id="make">Make yours</button></header>
-<h1>Turn your QR code into art.</h1><div id="deck"></div>
+<header><span class="brand">Visual QR Codes</span><div><button id="spiral" class="active">Spiral</button><button id="orbit">Orbit</button></div><button class="dark" id="make">Make yours</button></header>
+<span class="edge left" aria-hidden="true">VISUAL SERIES / 01</span><span class="edge right" aria-hidden="true">48 ART PRINTS</span>
+<h1>Turn your QR code into <em>art.<svg aria-hidden="true" viewBox="0 0 120 18"><path d="M2 14 Q44 1 115 5 Q59 7 22 16 Q70 8 110 13" stroke="currentColor" stroke-width="3" fill="none"/></svg></em></h1><div id="deck"></div>
 <footer><button id="credits">Credits</button>Scroll to explore<button id="about">About</button></footer></section>
 <dialog id="modal"><button onclick="modal.close()">Close ×</button><div id="detail"><canvas id="large"></canvas><h2 id="caption"></h2><button id="prev">← Prev</button><button class="dark" id="use">Make one like this</button><button id="next">Next →</button></div><p id="info"></p></dialog>
 <section id="studio" hidden><header><a href="#">← Visual QR Codes</a><a href="https://github.com/ThilakesB">By Thilakeswaran ↗</a></header>
@@ -38,4 +105,56 @@ aside{grid-row:2}article>.row{grid-row:3;justify-content:space-between}
 <details open><summary>03 Subject</summary><p>Drag the outline to keep the subject visible.</p><select id="shape" aria-label="Subject shape"><option>Ellipse</option><option>Rectangle</option><option>Off</option></select><label>Show outline <input id="outline" type=checkbox checked></label><div id="focusArea"></div></details><button id="reset">Reset adjustments</button><p>Test the PNG with your camera before printing.</p></aside>
 <article><small>Preview</small><canvas id="preview"></canvas><div class="row"><div id="formats"></div><div id="sizes"></div><small id="pixels"></small><button class="dark" id="save">↓ Download PNG</button></div></article></main>
 <div id="faq"></div></section>
-<script src="encoder.js"></script><script src="app.js?v=spiral64"></script>
+<script src="encoder.js"></script><script src="app.js?v=blueprint1"></script>
+<svg id="ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden>
+ <path pathLength="1" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M-20 9 Q50 0 115 4 L-14 25 Q51 17 115 22 L-15 45 Q50 34 115 41 L-15 62 Q50 54 115 59 L-15 80 Q50 73 115 77 L-15 99 Q50 90 115 97 L-15 117"/>
+</svg>
+<div id="sweep" hidden aria-hidden="true"></div>
+<script>
+(()=>{
+ const route=window.onhashchange
+ const ease='cubic-bezier(.2,.78,.19,1)'
+ let remix=false,version=0
+ $('use').addEventListener('click',()=>remix=true,true)
+ const play=(el,frames,duration,delay=0)=>el.animate(frames,{duration,delay,easing:ease,fill:'backwards'})
+ function rise(el,delay){
+  play(el,[{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],470,delay)
+ }
+ $('modal').addEventListener('toggle',e=>{
+  if(e.newState!=='open'||reduced.matches||!Element.prototype.animate)return
+  const items=$('detail').hidden?[$('info')]:[$('large'),$('caption'),$('prev'),$('use'),$('next')]
+  items.forEach((el,i)=>rise(el,45*i))
+ })
+ window.onhashchange=async()=>{
+  const id=++version,enter=location.hash==='#studio',clip=remix&&enter
+  remix=false
+  const ink=$('ink'),stroke=ink.firstElementChild,sweep=$('sweep')
+  for(const el of [stroke,sweep,$('home'),$('studio')])el.getAnimations().forEach(a=>a.cancel())
+  ink.hidden=sweep.hidden=true
+  if(reduced.matches||!Element.prototype.animate)return route()
+  if(clip){
+   await play($('home'),[{transform:'none'},{transform:'translateY(-40vh)',opacity:0}],310).finished.catch(()=>{})
+   if(id!==version)return
+   route()
+   play($('studio'),[{clipPath:'inset(calc(48svh - 40px) 43% calc(100% - 48svh - 40px) round 20px)'},{clipPath:'inset(0% 0% 0% round 0px)'}],620)
+  }else{
+   const layer=enter?ink:sweep
+   layer.hidden=false
+   const anim=enter?play(stroke,[{strokeDashoffset:1},{strokeDashoffset:0}],520):
+    play(sweep,[{transform:'translateY(100%)'},{transform:'translateY(0)'}],390)
+   if(!enter)play($('studio'),[{opacity:1},{opacity:0}],390)
+   await anim.finished.catch(()=>{})
+   if(id!==version)return
+   route()
+   const exit=enter?play(stroke,[{strokeDashoffset:0},{strokeDashoffset:-1}],550):
+    play(sweep,[{transform:'translateY(0)'},{transform:'translateY(-100%)'}],500)
+   exit.finished.then(()=>{if(id===version)layer.hidden=true}).catch(()=>{})
+  }
+  if(enter){
+   rise($('preview'),65)
+   rise(document.querySelector('aside'),130)
+   rise(document.querySelector('article .row'),210)
+  }
+ }
+})()
+</script>
