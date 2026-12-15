@@ -270,3 +270,80 @@ aside,#tabs{background:#ebedf3}aside{border-radius:10px}
  for(const id of ['earlier','later'])$(id).onclick=()=>row.scrollBy({left:(id==='earlier'?-1:1)*row.clientWidth*.8,behavior:reduced.matches?'instant':'smooth'})
 })()
 </script>
+<style>
+h1 .cipher-active{position:relative;color:transparent;text-shadow:none}
+h1 .cipher-active::after{content:attr(data-symbol);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scaleX(.83);font:500 .84em/1 monospace;letter-spacing:0;color:var(--black);text-shadow:0 0 5px #f8f9f6}
+h1 em .cipher-active::after{color:var(--blue)}
+</style>
+<script>
+(()=>{
+ const title=document.querySelector('#home h1')
+ const letters=[],symbols='01#%&+=?<>/[]XYZ@'
+ title.setAttribute('aria-label',title.textContent)
+ for(const parent of [title,title.querySelector('em')]){
+  const text=parent.firstChild
+  const fragment=document.createDocumentFragment()
+  for(const ch of text.textContent){
+   if(ch===' '){fragment.append(' ');continue}
+   const span=document.createElement('span')
+   span.textContent=ch
+   span.setAttribute('aria-hidden','true')
+   letters.push({span,until:0,next:0})
+   fragment.append(span)
+  }
+  text.replaceWith(fragment)
+ }
+ let frame=0
+ function clear(){
+  cancelAnimationFrame(frame);frame=0
+  for(const item of letters){
+   item.until=item.next=0
+   item.span.classList.remove('cipher-active')
+   item.span.removeAttribute('data-symbol')
+  }
+ }
+ function tick(now){
+  frame=0
+  if(reduced.matches||document.hidden||$('home').hidden||$('modal').open)return clear()
+  let running=false
+  for(const item of letters){
+   if(!item.until)continue
+   const {span}=item
+   if(now>=item.until){
+    span.classList.remove('cipher-active')
+    span.removeAttribute('data-symbol')
+    item.until=item.next=0
+   }else{
+    running=true
+    if(now>=item.next){
+     span.dataset.symbol=symbols[Math.floor(Math.random()*symbols.length)]
+     span.classList.add('cipher-active')
+     item.next=now+52
+    }
+   }
+  }
+  if(running)frame=requestAnimationFrame(tick)
+ }
+ function scramble(e){
+  if(reduced.matches||$('home').hidden||$('modal').open)return
+  const r=title.getBoundingClientRect()
+  const radius=Math.max(24,r.height*.92)
+  if(e.clientY<r.top-radius||e.clientY>r.bottom+radius||e.clientX<r.left-radius||e.clientX>r.right+radius)return
+  const now=performance.now()
+  let hit=false
+  for(const item of letters){
+   const box=item.span.getBoundingClientRect()
+   const distance=Math.hypot(e.clientX-box.left-box.width/2,e.clientY-r.top-r.height/2)
+   if(distance>=radius)continue
+   item.until=Math.max(item.until,now+155+215*(1-distance/radius))
+   hit=true
+  }
+  if(hit&&!frame)frame=requestAnimationFrame(tick)
+ }
+ $('home').addEventListener('pointermove',scramble,{passive:true})
+ $('home').addEventListener('pointerdown',scramble,{passive:true})
+ window.addEventListener('hashchange',clear)
+ document.addEventListener('visibilitychange',clear)
+ reduced.addEventListener('change',clear)
+})()
+</script>
