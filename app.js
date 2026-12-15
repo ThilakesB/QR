@@ -292,12 +292,3 @@ function animate(now){
 
 }
 requestAnimationFrame(animate)
-for(let [q,a] of [
- ['Is it really free?','Yes. Generate and download as many codes as you like.'],
- ['Does the QR code expire?','The code keeps working as long as its destination is available.'],
- ['Can I change the link after printing?','The link is fixed. Use a redirect you control if the destination may change.'],
- ['How do I know it will scan?','Test the exported PNG at print size on several phones. Increase scan protection or reduce image opacity if needed.'],
- ['Which images work best?','Try a square image with a clear central subject.'],
- ['Are images uploaded anywhere?','All editing happens locally in your browser.'],
- ['Can I use it for my business?','Yes. Choose artwork you have permission to use.']
-])$('faq').innerHTML+='<details><summary>'+q+'</summary><p>'+a+'</p></details>'
