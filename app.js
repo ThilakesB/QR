@@ -118,16 +118,19 @@ $('save').onclick=()=>{
 }
 const names=['Moonlit ridges','Solar bloom','Tidal rhythm','Mountain lake','Garden at dusk','Chromatic orbit']
 function art(i){
- let c=canvas(),g=c.getContext('2d'),h=i*137.5%360
+ let c=canvas(),g=c.getContext('2d')
  c.width=c.height=600
- function color(offset,l){return 'hsl('+(h+offset)+' 79% '+l+'%)'}
+ function color(offset,l){
+  const mono=(Math.floor(i/3)%3===1)
+  return 'hsl('+(224+i%7)+' '+(mono?4:88)+'% '+Math.min(97,l+5)+'%)'
+ }
  function circle(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
  let sky=g.createLinearGradient(0,0,0,600)
  sky.addColorStop(0,color(0,25));sky.addColorStop(.72,color(50,80));sky.addColorStop(1,color(180,50))
  g.fillStyle=sky;g.fillRect(0,0,600,600)
  for(let j=1;j<160;j++)circle(j*143%599,j*j*53%598,j%4,'#fff9')
  if(i%3===0){
-  circle(320,199,104,color(170,78))
+  circle(230+i*3,199,104,i%2?'#1942f0':'#fff1bd')
   for(let j=0;j<7;j++){
    g.beginPath();g.moveTo(0,600)
    for(let x=0;x<=600;x++)g.lineTo(x,308+j*46+76*Math.sin(i+j+x/91)+9*Math.sin(x/23+j)+4*Math.sin(x/5))
@@ -136,12 +139,35 @@ function art(i){
  }else if(i%3===1){
   g.translate(300,300)
   for(let j=0;j<36;j++){
-   g.rotate(.52);g.fillStyle=color(160+j*2,55+j%4*10);g.beginPath()
+   g.rotate(.52);g.fillStyle=j%4===0?'#fffdf5':color(160+j*2,29+j%4*14);g.beginPath()
    g.ellipse(0,160-j*3,53-j,160-j*3,i*.08,0,7);g.fill()
   }
   circle(0,0,70,color(80,25));circle(0,0,47,'#ffd354')
  }else{
   for(let j=32;j>0;j--)circle(300+100*Math.sin(i+j/5),300+90*Math.cos(j/5),j*15,color(j*4,j%3===0?85:32+j%4*10))
+ }
+ // Paper cutouts, ink dots and a registration star.
+ g.resetTransform()
+ g.save()
+ g.translate(300,300)
+ g.rotate((i%7-3)*.11)
+ g.fillStyle=i%2?'#132fc7':'#101119'
+ g.fillRect(-330,137,660,58)
+ g.fillStyle='#fff9da';g.font='bold 40px monospace'
+ g.fillText('N° '+String(i+1).padStart(2,'0')+'  /  VISUAL QR',-185,181)
+ g.restore()
+ g.fillStyle=i%2?'#fff9dc':'#163cfa'
+ g.beginPath()
+ const ax=380+i%4*20,ay=190+i%5*22
+ g.moveTo(ax,ay-95)
+ for(let k=0;k<4;k++){
+  const a=k*Math.PI/2
+  g.quadraticCurveTo(ax,ay,ax+95*Math.cos(a),ay+95*Math.sin(a))
+ }
+ g.fill()
+ g.fillStyle='#10112555'
+ for(let y=0;y<600;y+=9)for(let x=0;x<600;x+=9){
+  if(x+y<480||x+y>840)g.fillRect(x,y,2,2)
  }
  return c
 }
