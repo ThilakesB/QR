@@ -178,15 +178,15 @@ $('orbit').onclick=$('spiral').onclick=e=>{
  ring=e.target.id==='orbit'
  $('orbit').classList.toggle('active',ring);$('spiral').classList.toggle('active',!ring)
 }
-$('home').onwheel=e=>target+=e.deltaY*.0014
+$('home').onwheel=e=>advance(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)/innerHeight)
 let lastY
 $('home').ontouchstart=e=>lastY=e.touches[0].clientY
-$('home').ontouchmove=e=>{let y=e.touches[0].clientY;target+=(lastY-y)*.007;lastY=y}
+$('home').ontouchmove=e=>{let y=e.touches[0].clientY;advance((lastY-y)/innerHeight);lastY=y}
 onkeydown=e=>{
  if($('home').hidden)return
  let d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
  if(d&&$('modal').open&&!$('detail').hidden)show(selected+d)
- else target+=d*.36
+ else advance(d*.32)
 }
 const compact=matchMedia('(max-width:800px)')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -214,35 +214,53 @@ function smooth(x){
  const a=Math.max(0,Math.min(1,x))
  return a*a*(3-2*a)
 }
+const step=tau/12
+const idleRate=step/6.4
+let lift=0,liftGoal=0
+function advance(pages){
+ if(ring)target+=pages
+ else{
+  liftGoal+=pages*.52
+  target+=pages*.13
+ }
+}
 function animate(now){
  requestAnimationFrame(animate)
  let dt=Math.min(50,now-last);last=now
  if($('home').hidden||$('modal').open)return
  const still=reduced.matches
- if(!still&&!$('deck').matches(':hover'))target+=dt*.00019
+ if(!still&&!document.hidden)target+=dt*(ring ? .00019 : idleRate/1000)
+ lift+=(liftGoal-lift)*(still?1:1-Math.exp(-dt/260))
  angle+=(target-angle)*(still?1:1-Math.exp(-dt/125))
  blend+=(Number(ring)-blend)*(still?1:1-Math.exp(-dt/240))
  const w=innerWidth,h=innerHeight,small=w<801
  const radius=Math.min(w*.36,h*.36)
- const width=Math.min(w*(small?.225:.145),h*.26)
- const step=tau/(w<540?10:12)
- const period=cards.length*step
- const pitch=Math.min(1.15,Math.max(.75,w/h*.58))
+ const width=Math.min(small?w*.24:w*.15,h*(small?.27:.32))
+ const span=Math.min(w*(small?.37:.265),h*.57)
+ const pitch=Math.max(h*.62,Math.min(h*.99,width*(small?2.65:3.05)))
+ const turns=cards.length/12
  cards.forEach((b,i)=>{
-  const u=((i*step+angle)%period+period*1.5)%period-period/2
-  const z=(1+Math.cos(u+Math.PI*.76))/2
+  // A turn spans 12 designs. Scroll translates the helix independently of spin.
+  const row=i/12-lift
+  const level=((row%turns+turns*1.5)%turns)-turns/2
+  const u=i*step+angle+2.95
+  const z=(1+Math.cos(u))/2
+  const perspective=.4/(1-.6*z)
   const p=sphere[i],t=p.phase+angle
   const depth=(1+p.r*Math.cos(t))/2
   const mix=(a,b)=>a+(b-a)*blend
-  const x=mix(Math.sin(u)*w*(small?.389:.318),radius*p.r*Math.sin(t))
-  const y=mix(h*u/tau*pitch,radius*p.y)
-  const size=mix(width*(.36+.64*z*z),Math.min(radius*.36,w*.147)*(.54+.46*depth))
-  const alpha=mix((.38+.62*z)*smooth((h*.56-Math.abs(h*u/tau*pitch))/(h*.12)),.24+.76*depth)
-  const visibility=alpha*(.14+.86*smooth((Math.abs(y)-size*.34-h*.012)/(size*.48)))
+  const x=mix(span*Math.sin(u)*Math.sqrt(.4)/(1-.6*z),radius*p.r*Math.sin(t))
+  const sy=-level*pitch*perspective
+  const y=mix(sy,radius*p.y)
+  const size=mix(width*perspective,Math.min(radius*.36,w*.147)*(.54+.46*depth))
+  const edge=smooth((h*.5+size*.46-Math.abs(sy))/(size*.67))
+  const center=smooth((Math.abs(y)-size*.34-h*.012)/(size*.48))
+  const visibility=mix(edge*(.43+.57*z)*smooth((2-Math.abs(level))/.16),
+    (.24+.76*depth)*(.14+.86*center))
   b.style.visibility=visibility<.025?'hidden':'visible'
   if(visibility<.025)return
   b.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) rotate('+Math.sin(t)*1.8+'deg) scale('+size/200+')'
-  b.style.zIndex=Math.round(1+44*mix(z,depth))
+  b.style.zIndex=Math.round(1+mix(65*z,44*depth))
   b.style.opacity=visibility
  })
 
