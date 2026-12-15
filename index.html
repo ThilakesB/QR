@@ -29,7 +29,7 @@ aside{grid-row:2}article>.row{grid-row:3;justify-content:space-between}
 
 :root{--blue:#1845ff;--paper:#faf9f4;--black:#141415}
 #ink,#sweep{position:fixed;inset:0;width:100%;height:100%;z-index:999;pointer-events:auto}
-#ink{color:var(--blue)}
+#ink{color:var(--blue)}#ink svg{inset:0}h1{text-shadow:0 0 5px #f8f9f6,0 0 15px #f8f9f6}
 #ink path{stroke-dasharray:1 1}
 #sweep{inset:-60% 0;height:220%;background:linear-gradient(transparent,#10101a 26% 74%,transparent)}
 #detail{animation:none}
@@ -106,9 +106,9 @@ aside,#tabs{background:#ebedf3}aside{border-radius:10px}
 <article><small>Preview</small><canvas id="preview"></canvas><div class="row"><div id="formats"></div><div id="sizes"></div><small id="pixels"></small><button class="dark" id="save">↓ Download PNG</button></div></article></main>
 <div id="faq"></div></section>
 <script src="encoder.js"></script><script src="app.js?v=blueprint1"></script>
-<svg id="ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden>
- <path pathLength="1" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M-20 9 Q50 0 115 4 L-14 25 Q51 17 115 22 L-15 45 Q50 34 115 41 L-15 62 Q50 54 115 59 L-15 80 Q50 73 115 77 L-15 99 Q50 90 115 97 L-15 117"/>
-</svg>
+<div id="ink" hidden aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+ <path pathLength="1" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" d="M-20 9 Q50 0 115 4 L-14 25 Q51 17 115 22 L-15 45 Q50 34 115 41 L-15 62 Q50 54 115 59 L-15 80 Q50 73 115 77 L-15 99 Q50 90 115 97 L-15 117"/>
+</svg></div>
 <div id="sweep" hidden aria-hidden="true"></div>
 <script>
 (()=>{
@@ -128,7 +128,7 @@ aside,#tabs{background:#ebedf3}aside{border-radius:10px}
  window.onhashchange=async()=>{
   const id=++version,enter=location.hash==='#studio',clip=remix&&enter
   remix=false
-  const ink=$('ink'),stroke=ink.firstElementChild,sweep=$('sweep')
+  const ink=$('ink'),stroke=ink.querySelector("path"),sweep=$('sweep')
   for(const el of [stroke,sweep,$('home'),$('studio')])el.getAnimations().forEach(a=>a.cancel())
   ink.hidden=sweep.hidden=true
   if(reduced.matches||!Element.prototype.animate)return route()
